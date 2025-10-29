@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskFlow - Task Management App</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* (Your same CSS as before — keep it unchanged) */
+</style>
+</head>
+<body>
+<div class="app-container">
+    <!-- Login Screen -->
+    <div class="screen active" id="login-screen">
+        <div class="login-container">
+            <div class="app-logo"><i class="fas fa-tasks"></i></div>
+            <h1 class="app-title">TaskFlow</h1>
+            <div class="login-form">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter your password">
+                </div>
+                <button class="login-btn" id="login-btn">Login</button>
+                <div class="signup-link">Don’t have an account? <a href="#">Sign up</a></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div class="screen" id="dashboard-screen">
+        <div class="header">
+            <h1>Dashboard</h1>
+            <div class="user-avatar">JD</div>
+        </div>
+        <div class="dashboard-stats">
+            <div class="stat-card"><h3>Today's Tasks</h3><div class="number">5</div></div>
+            <div class="stat-card"><h3>Completed</h3><div class="number">12</div></div>
+            <div class="stat-card"><h3>Upcoming</h3><div class="number">8</div></div>
+            <div class="stat-card"><h3>Overdue</h3><div class="number">2</div></div>
+        </div>
+        <h2 class="section-title">Today's Tasks</h2>
+        <div class="task-list">
+            <div class="task-item">
+                <div class="task-title">Design meeting with team</div>
+                <div class="task-meta"><span>10:00 AM</span><span class="priority high">High</span></div>
+            </div>
+            <div class="task-item completed">
+                <div class="task-title">Morning exercise</div>
+                <div class="task-meta"><span>Completed</span><span class="priority low">Low</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task List Screen -->
+    <div class="screen" id="task-list-screen">
+        <div class="header">
+            <h1>My Tasks</h1>
+            <div class="user-avatar">JD</div>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search tasks...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+        <div class="task-list">
+            <div class="task-item"><div class="task-title">Team lunch</div><div class="task-meta"><span>Friday</span><span class="priority low">Low</span></div></div>
+        </div>
+    </div>
+
+    <!-- Create Task Screen -->
+    <div class="screen" id="create-task-screen">
+        <div class="header">
+            <h1>Create Task</h1>
+            <div class="user-avatar">JD</div>
+        </div>
+        <div class="task-form">
+            <div class="form-group">
+                <label>Task Title</label>
+                <input type="text" placeholder="Enter task title">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <input type="text" placeholder="Enter task description">
+            </div>
+            <button class="create-task-btn">Create Task</button>
+        </div>
+    </div>
+
+    <!-- Notification Screen -->
+    <div class="notification" id="notification">
+        <div class="notification-icon"><i class="fas fa-bell"></i></div>
+        <div class="notification-content">
+            <h4>Task Reminder</h4>
+            <p>Design meeting with team starts in 15 minutes</p>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <div class="nav-bar">
+        <div class="nav-item active" data-screen="dashboard-screen">
+            <i class="fas fa-home"></i><span>Dashboard</span>
+        </div>
+        <div class="nav-item" data-screen="task-list-screen">
+            <i class="fas fa-list"></i><span>Tasks</span>
+        </div>
+        <div class="nav-item" data-screen="create-task-screen">
+            <i class="fas fa-plus-circle"></i><span>Create</span>
+        </div>
+        <div class="nav-item" id="show-notification">
+            <i class="fas fa-bell"></i><span>Reminders</span>
+        </div>
+    </div>
+</div>
+
+<script>
+// Login button click - show dashboard
+document.getElementById("login-btn").addEventListener("click", () => {
+    document.getElementById("login-screen").classList.remove("active");
+    document.getElementById("dashboard-screen").classList.add("active");
+});
+
+// Navigation logic
+document.querySelectorAll(".nav-item").forEach(item => {
+    item.addEventListener("click", function () {
+        document.querySelectorAll(".nav-item").forEach(nav => nav.classList.remove("active"));
+        this.classList.add("active");
+
+        // Hide all screens
+        document.querySelectorAll(".screen").forEach(screen => screen.classList.remove("active"));
+
+        // Show selected screen
+        const targetScreen = this.getAttribute("data-screen");
+        if (targetScreen) {
+            document.getElementById(targetScreen).classList.add("active");
+        }
+    });
+});
+
+// Notification popup toggle
+document.getElementById("show-notification").addEventListener("click", () => {
+    const notif = document.getElementById("notification");
+    notif.style.display = "flex";
+    setTimeout(() => { notif.style.display = "none"; }, 3000);
+});
+</script>
+</body>
+</html>
